@@ -10,8 +10,8 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
-      // /pitch is never listed (it lives in public/, so this is a safeguard).
-      filter: (page) => !/\/pitch(\.html)?$/.test(page),
+      // Hidden pages are never listed: /pitch and /wisdom-paper.
+      filter: (page) => !/\/(pitch|wisdom-paper)(\.html)?$/.test(page),
     }),
   ],
   vite: { plugins: [tailwindcss()] },
